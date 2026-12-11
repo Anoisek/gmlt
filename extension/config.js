@@ -1,9 +1,9 @@
 // Shared settings: loaded by the service worker (importScripts) and before each content script.
 const GMLT = {
   // Public tracker page (linked from the map site when the tracker is not running).
-  TRACKER_URL: 'https://gmlt.pages.dev/',
+  TRACKER_URL: 'https://gmlt.anois.workers.dev/',
   // Origins allowed to act as the tracker page. localhost is for running the page yourself (npm start).
-  TRACKER_ORIGINS: ['https://gmlt.pages.dev', 'http://localhost:5173'],
+  TRACKER_ORIGINS: ['https://gmlt.anois.workers.dev', 'http://localhost:5173'],
   // The interactive map site the player marker is drawn on.
   SITE_ORIGIN: 'https://genshin-impact-map.appsample.com',
   // Map ids the tracker knows (folders in public/maps/<id>).

@@ -6,7 +6,7 @@ GMLT watches the minimap in a screen share of the game window, recognises the pl
 with the world map, and puts a marker on [genshin-impact-map.appsample.com](https://genshin-impact-map.appsample.com/)
 that follows you as you move — including underground floors.
 
-- **Tracker page:** https://gmlt.pages.dev/
+- **Tracker page:** https://gmlt.anois.workers.dev/
 - **Browser extension:** see [Install](#install)
 
 > Unofficial fan tool. Not affiliated with, endorsed by or connected to HoYoverse / miHoYo or the
@@ -36,7 +36,7 @@ You need a Chromium browser (Chrome, Edge, Brave…) version 116 or newer.
    (or use the `extension` folder of this repository).
 2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the
    unpacked folder.
-3. Open the [tracker page](https://gmlt.pages.dev/) and click **Share game screen** — choose the game window.
+3. Open the [tracker page](https://gmlt.anois.workers.dev/) and click **Share game screen** — choose the game window.
 4. Open [the interactive map](https://genshin-impact-map.appsample.com/) in another tab or on a second
    monitor. Your marker appears on it.
 

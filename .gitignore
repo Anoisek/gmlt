@@ -11,3 +11,7 @@ tools/results/
 *.zip
 .wrangler/
 .env*
+
+.dev.vars*
+!.dev.vars.example
+!.env.example

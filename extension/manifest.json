@@ -19,7 +19,7 @@
       "world": "MAIN"
     },
     {
-      "matches": ["https://gmlt.pages.dev/*", "http://localhost:5173/*"],
+      "matches": ["https://gmlt.anois.workers.dev/*", "http://localhost:5173/*"],
       "js": ["config.js", "tracker-bridge.js"],
       "run_at": "document_idle"
     }
