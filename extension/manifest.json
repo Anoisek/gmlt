@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "GMLT — Genshin Map Location Tracker",
   "short_name": "GMLT",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Shows your live in-game position on genshin-impact-map.appsample.com. Works together with the GMLT tracker page. Unofficial fan tool.",
   "minimum_chrome_version": "116",
   "icons": {

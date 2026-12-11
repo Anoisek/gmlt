@@ -1,6 +1,6 @@
 import { Tracker, minimapRect } from './tracker.js';
 import { createDemoStream, createReplayStream } from './demo.js';
-import { t, applyI18n, lang, setLang, LANGS } from './i18n.js';
+import { t, applyI18n } from './i18n.js';
 import { sendPosition, onSiteMap, extensionState } from './link.js';
 import { REPO_URL } from './config.js';
 
@@ -480,7 +480,7 @@ onSiteMap((id) => {
   if (id !== activeId) switchMap(id);
 });
 
-// ---------- extension status, language, links ----------
+// ---------- extension status, links ----------
 function renderExtension() {
   const el = $('ext');
   const { connected, version } = extensionState();
@@ -505,10 +505,6 @@ function setupChrome() {
   applyI18n();
   $('share').textContent = shareText();
   $('source').href = REPO_URL;
-  const langSelect = $('lang');
-  for (const [id, name] of Object.entries(LANGS)) langSelect.add(new Option(name, id));
-  langSelect.value = lang;
-  langSelect.addEventListener('change', () => setLang(langSelect.value));
   renderExtension();
   setInterval(renderExtension, 2000);
 }

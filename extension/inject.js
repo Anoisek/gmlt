@@ -32,41 +32,22 @@
   const STALE_MS = 4000;
   const FOLLOW_KEY = 'genshin-live-follow';
 
-  const TEXT = {
-    en: {
-      follow: 'Follow player',
-      all: 'Show all markers',
-      surface: 'Surface only',
-      under: 'Underground only (floors other than the surface)',
-      autoTitle:
-        'Automatic: underground, show the map of the floor you are on and underground markers; on the surface, surface only',
-      noMap: 'map not found on this page',
-      noTracker: 'tracker not running — open the GMLT page and share the game window',
-      unsupported: 'the tracker does not support this map',
-      switching: 'switching the tracker to this map…',
-      blank: 'minimap has no detail',
-      searching: 'looking for your position…',
-      underground: (floor) => `underground: ${floor}`,
-      followOff: 'follow is off (map moved by hand)',
-    },
-    pl: {
-      follow: 'Podążaj za graczem',
-      all: 'Pokaż wszystkie znaczniki',
-      surface: 'Tylko powierzchnia',
-      under: 'Tylko podziemia (piętra inne niż powierzchnia)',
-      autoTitle:
-        'Automatycznie: pod ziemią pokazuj mapę piętra, na którym jesteś, i znaczniki podziemi, na powierzchni tylko powierzchnię',
-      noMap: 'nie znaleziono mapy na stronie',
-      noTracker: 'tracker nie działa — otwórz stronę GMLT i udostępnij okno gry',
-      unsupported: 'tej mapy tracker nie obsługuje',
-      switching: 'przełączam tracker na tę mapę…',
-      blank: 'minimapa bez szczegółów',
-      searching: 'szukam pozycji…',
-      underground: (floor) => `pod ziemią: ${floor}`,
-      followOff: 'podążanie wyłączone (mapa przesunięta ręcznie)',
-    },
+  const T = {
+    follow: 'Follow player',
+    all: 'Show all markers',
+    surface: 'Surface only',
+    under: 'Underground only (floors other than the surface)',
+    autoTitle:
+      'Automatic: underground, show the map of the floor you are on and underground markers; on the surface, surface only',
+    noMap: 'map not found on this page',
+    noTracker: 'tracker not running — open the GMLT page and share the game window',
+    unsupported: 'the tracker does not support this map',
+    switching: 'switching the tracker to this map…',
+    blank: 'minimap has no detail',
+    searching: 'looking for your position…',
+    underground: (floor) => `underground: ${floor}`,
+    followOff: 'follow is off (map moved by hand)',
   };
-  const T = TEXT[(navigator.language || '').toLowerCase().startsWith('pl') ? 'pl' : 'en'];
 
   let map = null;
   let marker = null;

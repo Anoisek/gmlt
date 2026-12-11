@@ -54,5 +54,4 @@ details input[type="range"], details select { display: block; width: 100%; margi
 .ext { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .ext[data-state="on"] { color: #8fd694; }
 a { color: var(--accent); }
-.foot { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
-.foot select { margin-left: 6px; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--line); background: #232a37; color: var(--text); font: inherit; }
+.foot { display: flex; justify-content: flex-end; align-items: end; gap: 12px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
