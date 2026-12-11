@@ -2,25 +2,58 @@
   "manifest_version": 3,
   "name": "GMLT — Genshin Map Location Tracker",
   "short_name": "GMLT",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Shows your live in-game position on genshin-impact-map.appsample.com. Works together with the GMLT tracker page. Unofficial fan tool.",
   "minimum_chrome_version": "116",
-  "background": { "service_worker": "background.js" },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "GMLT — open the tracker",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
-      "matches": ["https://genshin-impact-map.appsample.com/*"],
-      "js": ["config.js", "bridge.js"],
+      "matches": [
+        "https://genshin-impact-map.appsample.com/*"
+      ],
+      "js": [
+        "config.js",
+        "bridge.js"
+      ],
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://genshin-impact-map.appsample.com/*"],
-      "js": ["inject.js"],
+      "matches": [
+        "https://genshin-impact-map.appsample.com/*"
+      ],
+      "js": [
+        "inject.js"
+      ],
       "run_at": "document_idle",
       "world": "MAIN"
     },
     {
-      "matches": ["https://gmlt.anois.workers.dev/*", "http://localhost:5173/*"],
-      "js": ["config.js", "tracker-bridge.js"],
+      "matches": [
+        "https://gmlt.anois.workers.dev/*",
+        "http://localhost:5173/*"
+      ],
+      "js": [
+        "config.js",
+        "tracker-bridge.js"
+      ],
       "run_at": "document_idle"
     }
   ]

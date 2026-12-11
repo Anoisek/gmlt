@@ -6,6 +6,9 @@ const GMLT = {
   TRACKER_ORIGINS: ['https://gmlt.anois.workers.dev', 'http://localhost:5173'],
   // The interactive map site the player marker is drawn on.
   SITE_ORIGIN: 'https://genshin-impact-map.appsample.com',
+  SITE_URL: 'https://genshin-impact-map.appsample.com/',
+  // Project page (help, source code) linked from the toolbar popup.
+  REPO_URL: 'https://github.com/Anoisek/gmlt',
   // Map ids the tracker knows (folders in public/maps/<id>).
   MAPS: ['teyvat', 'enkanomiya', 'chasm', 'bygone-eras', 'sacred-mountain', 'temple-of-space', 'frost-moon'],
 

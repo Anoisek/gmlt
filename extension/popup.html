@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>GMLT</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon48.png" width="28" height="28" alt="" />
+      <div>
+        <h1>GMLT</h1>
+        <p id="tagline">Genshin Map Location Tracker</p>
+      </div>
+    </header>
+
+    <button id="openTracker" type="button" class="primary"></button>
+    <button id="openMap" type="button"></button>
+
+    <ul id="state" aria-live="polite">
+      <li id="trackerState" data-on="false"></li>
+      <li id="mapState" data-on="false"></li>
+    </ul>
+
+    <p id="hint" class="hint"></p>
+
+    <footer>
+      <a id="help" target="_blank" rel="noopener noreferrer"></a>
+      <span id="version"></span>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

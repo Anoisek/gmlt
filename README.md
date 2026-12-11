@@ -36,9 +36,10 @@ You need a Chromium browser (Chrome, Edge, Brave…) version 116 or newer.
    (or use the `extension` folder of this repository).
 2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the
    unpacked folder.
-3. Open the [tracker page](https://gmlt.anois.workers.dev/) and click **Share game screen** — choose the game window.
+3. Click the GMLT icon in the browser toolbar (pin it from the puzzle-piece menu) and choose
+   **Open the tracker page**, then click **Share game screen** and choose the game window.
 4. Open [the interactive map](https://genshin-impact-map.appsample.com/) in another tab or on a second
-   monitor. Your marker appears on it.
+   monitor (the toolbar panel has a button for it too). Your marker appears on it.
 
 Tips:
 

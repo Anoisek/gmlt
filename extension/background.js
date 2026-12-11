@@ -6,6 +6,9 @@
 importScripts('config.js');
 
 const ports = { tracker: new Set(), site: new Set() };
+const bootAt = Date.now();
+// After the service worker wakes up, pages need a moment to reconnect their ports.
+const RECONNECT_MS = 2500;
 
 // A port is trusted only for the role its page is allowed to play.
 function roleOf(port) {
@@ -49,4 +52,46 @@ chrome.runtime.onConnect.addListener((port) => {
     }
     // Any other message ('ping') only keeps the service worker awake.
   });
+});
+
+// ---------- toolbar popup ----------
+const URLS = { tracker: GMLT.TRACKER_URL, site: GMLT.SITE_URL };
+
+async function settled() {
+  const left = RECONNECT_MS - (Date.now() - bootAt);
+  if (left > 0) await new Promise((resolve) => setTimeout(resolve, left));
+}
+
+// Brings an already open tab of that kind to the front, or opens a new one.
+async function openRole(role) {
+  if (!ports[role].size) await settled();
+  for (const port of ports[role]) {
+    const tab = port.sender?.tab;
+    if (!tab) continue;
+    try {
+      await chrome.tabs.update(tab.id, { active: true });
+      await chrome.windows.update(tab.windowId, { focused: true });
+      return;
+    } catch {
+      ports[role].delete(port); // the tab is gone
+    }
+  }
+  await chrome.tabs.create({ url: URLS[role] });
+}
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  // Only the extension's own popup may ask; web pages (content scripts have sender.tab) may not.
+  if (sender.id !== chrome.runtime.id || sender.tab) return false;
+  if (message?.type === 'state') {
+    sendResponse({ tracker: ports.tracker.size > 0, site: ports.site.size > 0 });
+    return false;
+  }
+  if (message?.type === 'open' && Object.hasOwn(URLS, message.role)) {
+    openRole(message.role).then(
+      () => sendResponse(true),
+      () => sendResponse(false),
+    );
+    return true; // asynchronous answer
+  }
+  return false;
 });
