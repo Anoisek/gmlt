@@ -1,0 +1,23 @@
+{
+  "name": "gmlt",
+  "version": "2.0.0",
+  "description": "GMLT — Genshin Map Location Tracker: live player position on interactive maps, read from the minimap in a screen share.",
+  "author": "Anois",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node tools/setup.mjs",
+    "start": "node server.mjs",
+    "sim:teleport": "node tools/simulate.cjs teleport --jobs=4",
+    "sim:surface": "node tools/simulate.cjs surface --jobs=4",
+    "sim:floors": "node tools/simulate.cjs floors --jobs=4",
+    "locate": "node tools/locate.cjs",
+    "sim:teleport-wide": "node tools/simulate.cjs teleport --radius=110 --jobs=4",
+    "sim:run": "node tools/simulate.cjs surface --stride=30 --jobs=4"
+  },
+  "dependencies": {
+    "@techstark/opencv-js": "^4.10.0-release.1",
+    "sharp": "^0.33.5"
+  }
+}
